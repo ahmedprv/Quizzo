@@ -2,7 +2,7 @@
 <html lang="fr">
 
 <head>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8"> 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quizzeo</title>
     <link rel="stylesheet" href="<?php echo BASE_URL; ?>/style/style.css">
@@ -10,5 +10,6 @@
 
 <body>
     <nav>
-        <a href="<?php echo BASE_URL; ?>/index.php">Accueil</a>
-    </nav>
+        <a href="<?php echo BASE_URL; ?>/index.php">Quizzeo</a>
+        <a href="<?php echo BASE_URL; ?>/create_quiz.php">Créer mon Quizzo</a>
+    </nav> 

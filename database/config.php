@@ -11,7 +11,8 @@ $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 //exec est une méthode de PDO qui envoie une requête SQL à la base de données et l'exécute directement
 $pdo->exec("CREATE TABLE IF NOT EXISTS quiz (
     id INTEGER PRIMARY KEY,
-    titre TEXT NOT NULL
+    titre TEXT NOT NULL,
+    perso INTEGER NOT NULL DEFAULT 0
 )");
 
 $pdo->exec("CREATE TABLE IF NOT EXISTS questions (

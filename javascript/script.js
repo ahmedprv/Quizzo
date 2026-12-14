@@ -11,5 +11,5 @@ if (form) {
             event.preventDefault();
             alert("Réponds à toutes les questions avant de valider !");
         }
-    });
+    });  
 }

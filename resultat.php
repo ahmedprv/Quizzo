@@ -3,7 +3,7 @@
 require_once __DIR__."/database/config.php";
 
 //! TRAITEMENTS
-$score = 0;
+$score = 0; 
 $questions = [];
 $reponses = [];
 $quiz = false;
@@ -59,4 +59,4 @@ if($quiz === false){
     echo "<a href='".BASE_URL."/quiz.php?id=".$quiz["id"]."'>Recommencer</a>";
 }
 
-include_once PROJECT_ROOT."/include/footer.php";
+include_once PROJECT_ROOT."/include/footer.php"; 

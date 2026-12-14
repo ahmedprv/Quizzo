@@ -25,4 +25,8 @@ label {
 
 .faux {
     color: red;
+} 
+
+.supprimer {
+    display: inline;
 }

@@ -3,7 +3,7 @@
 require_once __DIR__."/database/config.php";
 
 //! TRAITEMENTS
-$id = $_GET["id"] ?? "";
+$id = $_GET["id"] ?? ""; 
 
 $select = $pdo->prepare("SELECT * FROM quiz WHERE id = :id");
 $select->execute([":id" => $id]);
@@ -55,4 +55,4 @@ if($quiz === false){
 <?php
 }
 
-include_once PROJECT_ROOT."/include/footer.php";
+include_once PROJECT_ROOT."/include/footer.php"; 
