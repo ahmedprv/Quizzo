@@ -23,29 +23,7 @@ foreach(lireJson("users") as $u){
     }
 }
 
-if($utilisateur === null || !$utilisateur["actif"]){
-    $motif = $utilisateur === null ? "" : "?erreur=desactive";
-    header("Location: ".BASE_URL."/connexion.php".$motif);
-    exit;
-}
 
-$role = $utilisateur["role"];
-
-if($role === "admin"){
-    header("Location: ".BASE_URL."/admin/index.php");
-    exit;
-}
-
-$createur = ($role === "ecole" || $role === "entreprise");
-
-// Le traitement des infos
-$libelles = ["brouillon" => "En cours d'écriture", "lance" => "Lancé", "termine" => "Terminé"];
-$statut = $_GET["statut"] ?? "";
-$messagefiltre = "";
-
-if($statut !== "" && !isset($libelles[$statut])){
-    $messagefiltre = "Ce statut n'existe pas dans les filtres";
-}
 
 $reponses = lireJson("reponses");
 $quizfiltres = [];
