@@ -1,0 +1,32 @@
+body {
+    font-family: Arial, sans-serif;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 10px;
+}
+
+nav a {
+    margin-right: 10px;
+}
+
+.question {
+    border: 1px solid black;
+    padding: 10px;
+    margin: 10px 0;
+}
+
+label {
+    display: block;
+}
+
+.juste {
+    color: green;
+}
+
+.faux {
+    color: red;
+} 
+
+.supprimer {
+    display: inline;
+}

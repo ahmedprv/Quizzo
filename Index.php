@@ -1,84 +1,49 @@
 <?php
-// La configuration de la page
-require_once __DIR__.'/config.php';
-require_once PROJECT_ROOT."/fonctions.php";
+//! CONFIG
+require_once __DIR__."/database/config.php";
 
-if(session_status() !== PHP_SESSION_ACTIVE){
-    session_start();
-}
+//! TRAITEMENTS
+//? Suppression d'un quiz créé par un visiteur
+if($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["supprimer_id"])){
+    $delete = $pdo->prepare("DELETE FROM quiz WHERE id = :id AND perso = 1");
+    $delete->execute([":id" => $_POST["supprimer_id"]]);
 
-function lireJson($nom){
-    $chemin = PROJECT_ROOT."/data/".$nom.".json";
-    if(!file_exists($chemin)){
-        return [];
-    }
-    return json_decode(file_get_contents($chemin), true) ?? [];
-}
-
-// Connexion obligatoire (et compte actif)
-$utilisateur = null;
-foreach(lireJson("users") as $u){
-    if($u["id"] === ($_SESSION["user_id"] ?? null)){
-        $utilisateur = $u;
-    }
-}
-
-
-
-$reponses = lireJson("reponses");
-$quizfiltres = [];
-
-foreach(lireJson("quizzes") as $quiz){
-    $nombre = 0;
-    $arepondu = false;
-    foreach($reponses as $reponse){
-        if($reponse["quiz_id"] === $quiz["id"]){
-            $nombre++;
-            if($reponse["user_id"] === $utilisateur["id"]){
-                $arepondu = true;
-            }
-        }
+    //? Si le quiz a bien été supprimé, je supprime ses questions
+    if($delete->rowCount() > 0){
+        $delete = $pdo->prepare("DELETE FROM questions WHERE quiz_id = :id");
+        $delete->execute([":id" => $_POST["supprimer_id"]]);
     }
 
-    // École/entreprise : ses quiz. Utilisateur : ceux auxquels il a répondu.
-    $visible = $createur ? $quiz["proprietaire"] === $utilisateur["id"] : $arepondu;
-
-    if($visible && ($statut === "" || $statut === $quiz["statut"])){
-        $quiz["nombre"] = $nombre;
-        $quizfiltres[] = $quiz;
-    }
+    header("Location: ".BASE_URL."/index.php");
+    exit;
 }
 
-// L'affichage de la page
-include_once PROJECT_ROOT."/fragments/navbar.php";
+$select = $pdo->query("SELECT * FROM quiz");
+$listeQuiz = $select->fetchAll(PDO::FETCH_ASSOC);
+
+//! AFFICHAGE
+include_once PROJECT_ROOT."/include/navbar.php";
 ?>
-<h1>Bonjour <?php echo htmlspecialchars($utilisateur["prenom"]); ?></h1>
-
-<?php if($createur){ ?>
-    <a href="<?php echo BASE_URL; ?>/quiz/creer.php">Créer un quiz</a>
-    <p>
-        <a href="?">Tous</a>
-        <?php foreach($libelles as $cle => $libelle){ ?>
-            | <a href="?statut=<?php echo $cle; ?>"><?php echo $libelle; ?></a>
-        <?php } ?>
-    </p>
-<?php } ?>
-
-<p><?php echo $messagefiltre; ?></p>
-<p>Nombre de quiz : <?php echo count($quizfiltres); ?></p>
+<h1>Bienvenue sur Quizzeo</h1>
+<p>Choisis un quiz pour commencer :</p>
 
 <ul>
-    <?php foreach($quizfiltres as $quiz){ ?>
+    <?php foreach($listeQuiz as $quiz){ ?>
     <li>
-        <?php echo htmlspecialchars($quiz["titre"]); ?>
-        <?php if($createur){ ?>
-            - <?php echo $libelles[$quiz["statut"]]; ?>
-            - <?php echo $quiz["nombre"]; ?> réponse(s)
-            <?php if(!$quiz["actif"]){ echo "- Désactivé par l'administrateur"; } ?>
-            <a href="<?php echo BASE_URL; ?>/quiz/detail.php?id=<?php echo $quiz["id"]; ?>">Voir la fiche</a>
+        <a href="<?php echo BASE_URL; ?>/quiz.php?id=<?php echo $quiz["id"]; ?>">
+            <?php echo htmlspecialchars($quiz["titre"]); ?>
+        </a>
+
+        <?php if($quiz["perso"] == 1){ ?>
+        <form action="" method="post" class="supprimer" onsubmit="return confirm('Supprimer ce quiz ?');">
+            <input type="hidden" name="supprimer_id" value="<?php echo $quiz["id"]; ?>">
+            <input type="submit" value="Supprimer">
+        </form>
         <?php } ?>
     </li>
     <?php } ?>
 </ul>
+
+<p><a href="<?php echo BASE_URL; ?>/create_quiz.php">Créer un quiz</a></p>
 <?php
-include_once PROJECT_ROOT."/fragments/footer.php";
+include_once PROJECT_ROOT."/include/footer.php";
