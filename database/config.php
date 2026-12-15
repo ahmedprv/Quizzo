@@ -54,3 +54,12 @@ if($nbQuiz == 0){
         ]);
     }
 }
+
+$pdo->exec("
+    CREATE TABLE IF NOT EXISTS scores (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        pseudo TEXT NOT NULL,
+        score INTEGER NOT NULL,
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+    )
+");

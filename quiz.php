@@ -31,6 +31,12 @@ if($quiz === false){
 <form action="<?php echo BASE_URL; ?>/resultat.php" method="post" id="formQuiz">
     <input type="hidden" name="quiz_id" value="<?php echo $quiz["id"]; ?>">
 
+    
+    <div class="champ-pseudo">
+        <label for="pseudo">Ton pseudo :</label>
+        <input type="text" id="pseudo" name="pseudo" maxlength="30" required placeholder="Ex: Lucas">
+    </div>
+
     <?php foreach($questions as $question){ ?>
     <fieldset class="question">
         <legend><?php echo htmlspecialchars($question["question"]); ?></legend>

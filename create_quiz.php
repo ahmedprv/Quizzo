@@ -14,8 +14,8 @@ if($_SERVER["REQUEST_METHOD"] === "POST"){
         $erreurs[] = "Le titre est obligatoire";
     }
 
-    //? Je lis les 3 questions une par une
-    for($i = 0; $i < 3; $i++){
+    //? Je lis les 5 questions une par une
+    for($i = 0; $i < 5; $i++){
         $q = [
             "question" => trim($_POST["questions"][$i]["question"] ?? ""),
             "a" => trim($_POST["questions"][$i]["a"] ?? ""),
@@ -73,7 +73,7 @@ foreach($erreurs as $erreur){
     <label for="titre">Titre du quiz</label>
     <input type="text" name="titre" id="titre" value="<?php echo htmlspecialchars($titre); ?>">
 
-    <?php for($i = 0; $i < 3; $i++){ ?>
+    <?php for($i = 0; $i < 5; $i++){ ?>
     <fieldset class="question">
         <legend>Question <?php echo $i + 1; ?></legend>
 

@@ -21,6 +21,14 @@ if($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["supprimer_id"])){
 $select = $pdo->query("SELECT * FROM quiz");
 $listeQuiz = $select->fetchAll(PDO::FETCH_ASSOC);
 
+$stmtClassement = $pdo->query(
+    "SELECT pseudo, score
+     FROM scores
+     ORDER BY score DESC, created_at ASC, id ASC
+     LIMIT 3"
+);
+$classement = $stmtClassement->fetchAll(PDO::FETCH_ASSOC);
+
 //! AFFICHAGE
 include_once PROJECT_ROOT."/include/navbar.php";
 ?>
@@ -47,21 +55,21 @@ include_once PROJECT_ROOT."/include/navbar.php";
 <p><a href="<?php echo BASE_URL; ?>/create_quiz.php">Créer un quiz</a></p>
 
 <aside class="classement">
-        <h2>Classement</h2>
+    <h2>Classement</h2>
+    <ol id="top3-list">
         <?php if (!empty($classement)): ?>
-            <ol>
-                <?php foreach ($classement as $index => $joueur): ?>
-                    <li>
-                        <span><?php echo $index + 1; ?>.</span>
-                        <span><?php echo htmlspecialchars($joueur["pseudo"]); ?></span>
-                        <strong><?php echo (int) $joueur["score"]; ?> pts</strong>
-                    </li>
-                <?php endforeach; ?>
-            </ol>
+            <?php foreach ($classement as $joueur): ?>
+                <li>
+                    <span><?php echo htmlspecialchars($joueur["pseudo"], ENT_QUOTES, "UTF-8"); ?></span>
+                    <strong><?php echo (int) $joueur["score"]; ?> pts</strong>
+                </li>
+            <?php endforeach; ?>
         <?php else: ?>
             <p>Aucun score pour le moment.</p>
         <?php endif; ?>
-    </aside>
+    </ol>
+</aside>
 </div>
 <?php
 include_once PROJECT_ROOT."/include/footer.php";
+?>
