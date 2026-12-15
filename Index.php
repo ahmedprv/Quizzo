@@ -2,8 +2,8 @@
 //! CONFIG
 require_once __DIR__."/database/config.php";
 
-//! TRAITEMENTS
-//? Suppression d'un quiz créé par un visiteur
+// TRAITEMENTS
+// Suppression d'un quiz créé par un visiteur
 if($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["supprimer_id"])){
     $delete = $pdo->prepare("DELETE FROM quiz WHERE id = :id AND perso = 1");
     $delete->execute([":id" => $_POST["supprimer_id"]]);
@@ -45,5 +45,23 @@ include_once PROJECT_ROOT."/include/navbar.php";
 </ul>
 
 <p><a href="<?php echo BASE_URL; ?>/create_quiz.php">Créer un quiz</a></p>
+
+<aside class="classement">
+        <h2>Classement</h2>
+        <?php if (!empty($classement)): ?>
+            <ol>
+                <?php foreach ($classement as $index => $joueur): ?>
+                    <li>
+                        <span><?php echo $index + 1; ?>.</span>
+                        <span><?php echo htmlspecialchars($joueur["pseudo"]); ?></span>
+                        <strong><?php echo (int) $joueur["score"]; ?> pts</strong>
+                    </li>
+                <?php endforeach; ?>
+            </ol>
+        <?php else: ?>
+            <p>Aucun score pour le moment.</p>
+        <?php endif; ?>
+    </aside>
+</div>
 <?php
 include_once PROJECT_ROOT."/include/footer.php";
