@@ -31,14 +31,18 @@ $nbQuiz = $pdo->query("SELECT COUNT(*) FROM quiz")->fetchColumn();
 if($nbQuiz == 0){
     $pdo->exec("INSERT INTO quiz (id, titre) VALUES (1, 'Quiz PHP'), (2, 'Quiz HTML')");
 
-    $questions = [
-        [1, "Où s'exécute PHP ?", "Dans le navigateur", "Sur le serveur", "Dans la base de données", "b"],
-        [1, "Quelle fonction protège l'affichage d'un texte saisi ?", "htmlspecialchars()", "trim()", "count()", "a"],
-        [1, "Quel tableau contient les données d'un formulaire en POST ?", "\$_GET", "\$_SERVER", "\$_POST", "c"],
-        [2, "Quelle balise sert à créer un lien ?", "<a>", "<p>", "<ul>", "a"],
-        [2, "Quel attribut donne le nom d'un champ envoyé au serveur ?", "id", "name", "class", "b"],
-        [2, "Quelle balise contient le titre principal de la page ?", "<footer>", "<nav>", "<h1>", "c"],
-    ];
+   $questions = [
+    [1, "Où s'exécute PHP ?", "Dans le navigateur", "Sur le serveur", "Dans la base de données", "b"],
+    [1, "Quelle fonction protège l'affichage d'un texte saisi ?", "htmlspecialchars()", "trim()", "count()", "a"],
+    [1, "Quel tableau contient les données d'un formulaire en POST ?", "\$_GET", "\$_SERVER", "\$_POST", "c"],
+    [1, "À quoi sert PHP ?", "À générer des pages web dynamiques", "À styliser une page", "À stocker des images", "a"],
+    [1, "Quel symbole commence le nom d'une variable en PHP ?", "#", "\$", "@", "b"],
+    [2, "Quelle balise sert à créer un lien ?", "<a>", "<p>", "<ul>", "a"],
+    [2, "Quel attribut donne le nom d'un champ envoyé au serveur ?", "id", "name", "class", "b"],
+    [2, "Quelle balise contient le titre principal de la page ?", "<footer>", "<nav>", "<h1>", "c"],
+    [2, "Quelle balise crée une liste à puces ?", "<ol>", "<ul>", "<br>", "b"],
+    [2, "Quelle balise sert à insérer une image ?", "<img>", "<src>", "<image>", "a"],
+];
 
     $insert = $pdo->prepare("INSERT INTO questions (quiz_id, question, choix_a, choix_b, choix_c, bonne_reponse)
         VALUES (:quiz_id, :question, :a, :b, :c, :bonne)");

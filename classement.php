@@ -16,7 +16,7 @@ include_once PROJECT_ROOT . "/include/navbar.php";
     <h2>Classement</h2>
     <ol id="top3-list">
         <?php if (!empty($classement)): ?>
-            <?php foreach (array_slice($classement, 0, 3) as $index => $joueur): ?>
+            <?php foreach (array_slice($classement, 0, 5) as $index => $joueur): ?>
                 <li>
                     <span><?php echo $index + 1; ?>.</span>
                     <span><?php echo htmlspecialchars($joueur["pseudo"], ENT_QUOTES, "UTF-8"); ?></span>
