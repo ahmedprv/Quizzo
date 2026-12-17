@@ -91,3 +91,70 @@ label {
   font-weight: bold;
 }
  
+
+nav a,
+nav a:visited,
+ul a,
+ul a:visited,
+a[href$="create_quiz.php"],
+a[href$="create_quiz.php"]:visited {
+  color: white;
+  font-weight: transparent;
+  text-decoration: none;
+  background: rgba(4, 20, 54, 0.8);
+  padding: 6px 14px;
+  border-radius: 8px;
+  display: inline-block;
+  margin: 4px 0;
+}
+
+nav a:hover,
+ul a:hover,
+a[href$="create_quiz.php"]:hover {
+  background: #e63939;
+}
+nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+nav a.logo,
+nav a.logo:hover {
+  background: none;
+  padding: 0;
+}
+
+nav a.logo img {
+  height: 70px;
+  display: block;
+}
+
+.bloc-classement {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.bloc-classement {
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.colonne-gauche {
+  flex: 0 0 420px;
+}
+
+.midlogo {
+  flex: 1;
+  max-width: 500px;
+  width: 100%;
+  height: auto;
+}
+
+
+
+.colonne-gauche ul {
+  list-style: none;
+  padding-left: 0;
+}

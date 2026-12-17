@@ -32,8 +32,10 @@ $classement = $stmtClassement->fetchAll(PDO::FETCH_ASSOC);
 //! AFFICHAGE
 include_once PROJECT_ROOT."/include/navbar.php";
 ?>
-<h1>Bienvenue sur Quizzeo</h1>
-<p>Choisis un quiz pour commencer :</p>
+<div class="bloc-classement">
+<div class="colonne-gauche">
+<h1>Bienvenue</h1>
+<p>Voici les quizzes disponibles :</p>
 
 <ul>
     <?php foreach($listeQuiz as $quiz){ ?>
@@ -50,9 +52,8 @@ include_once PROJECT_ROOT."/include/navbar.php";
         <?php } ?>
     </li>
     <?php } ?>
+    <li><a href="<?php echo BASE_URL; ?>/create_quiz.php">Créer un quiz</a></li>
 </ul>
-
-<p><a href="<?php echo BASE_URL; ?>/create_quiz.php">Créer un quiz</a></p>
 
 <aside class="classement">
     <h2>Classement</h2>
@@ -69,6 +70,9 @@ include_once PROJECT_ROOT."/include/navbar.php";
         <?php endif; ?>
     </ol>
 </aside>
+</div>
+
+<img src="<?php echo BASE_URL; ?>/image/midlogo.png" alt="Logo Quizzeo" class="midlogo">
 </div>
 <?php
 include_once PROJECT_ROOT."/include/footer.php";
