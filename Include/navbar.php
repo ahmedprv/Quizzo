@@ -10,7 +10,7 @@
 
 <body>
     <nav>
-        <a href="<?php echo BASE_URL; ?>/index.php">Quizzeo</a>
+        <a href="<?php echo BASE_URL; ?>/index.php">Quizzo</a>
         <a href="<?php echo BASE_URL; ?>/create_quiz.php">Créer mon Quizzo</a>
         <a href="<?php echo BASE_URL; ?>/classement.php">Classement</a>
     </nav> 
